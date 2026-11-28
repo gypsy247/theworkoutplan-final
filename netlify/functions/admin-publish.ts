@@ -1,6 +1,7 @@
 import { checkCredentials, commitContent, createSession, fetchImage, fetchRuntimeContent, GitHubError, githubRequest, validatePublishInput, verifySession, type AdminEnv } from '../../src/lib/admin-publish-core';
 import { appendLead, fetchLeads, validateLead } from '../../src/lib/leads-core';
 import { publishErrorMessage } from '../../src/lib/publish-errors';
+import { fetchLiveStats, type Ga4Env } from '../../src/lib/ga4-live';
 
 const json = (status: number, body: object) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store, no-cache, must-revalidate' } });
 
@@ -44,6 +45,15 @@ export default async (request: Request) => {
       const token = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
       if (!(await verifySession(env, token))) return json(401, { error: 'Your session expired. Please sign in again.' });
       return json(200, { leads: await fetchLeads(githubRequest(env)) });
+    }
+    if (body?.action === 'live-stats') {
+      const token = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+      if (!(await verifySession(env, token))) return json(401, { error: 'Your session expired. Please sign in again.' });
+      try {
+        return json(200, await fetchLiveStats(process.env as Ga4Env));
+      } catch (error) {
+        return json(502, { error: error instanceof Error ? error.message : 'Google Analytics is unavailable.' });
+      }
     }
     if (body?.action === 'publish') {
       const token = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
