@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { useEditorial } from "@/lib/editorial";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,26 @@ import { ConsultationForm } from "./ConsultationForm";
 // see the studio before being asked for details. The same form stays in the consultation
 // section at the bottom of every page. Set to true to bring the hero form back.
 const SHOW_HERO_FORM = false;
+
+// Lazy images and the reviews widget grow while the page scrolls down to the form, so a plain
+// #consultation jump stops short. Scroll, then re-aim until the form stays put.
+function goToConsultation(event: MouseEvent<HTMLAnchorElement>) {
+  const form = document.getElementById("consultation");
+  if (!form) return;
+  event.preventDefault();
+  history.replaceState(null, "", "#consultation");
+  const aim = () => form.scrollIntoView({ behavior: "smooth", block: "start" });
+  aim();
+  let tries = 0;
+  const check = window.setInterval(() => {
+    const off = Math.abs(form.getBoundingClientRect().top - 96);
+    if (off > 40) aim();
+    if (++tries >= 8 || off <= 40) {
+      window.clearInterval(check);
+      form.querySelector<HTMLInputElement>("input:not([type=hidden])")?.focus({ preventScroll: true });
+    }
+  }, 450);
+}
 
 export function HeroSection() {
   const editorial = useEditorial();
@@ -19,7 +40,7 @@ export function HeroSection() {
         {!SHOW_HERO_FORM && (
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-lg"><Link to="/book-a-session">Book a Session</Link></Button>
-            <Button asChild size="lg" variant="outline" className="rounded-lg"><a href="#consultation">Request a free consultation</a></Button>
+            <Button asChild size="lg" variant="outline" className="rounded-lg"><a href="#consultation" onClick={goToConsultation}>Request a free consultation</a></Button>
           </div>
         )}
         <a href="#reviews" className="mt-6 inline-block text-sm text-muted-foreground">{editorial.hero.reviews}</a>
