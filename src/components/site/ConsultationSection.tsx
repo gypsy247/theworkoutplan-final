@@ -13,7 +13,7 @@ export function ConsultationSection() {
         <p className="mt-4 text-muted-foreground">{copy.sectionIntro}</p>
         <p className="mt-6 text-sm text-muted-foreground">{address}</p>
       </div>
-      <div id="consultation" className="consultation-panel card-surface p-5 md:p-6">
+      <div id="consultation" className="consultation-panel card-surface scroll-mt-24 p-5 md:p-6">
         <h2 className="mb-4">{copy.panelTitle}</h2>
         <ConsultationForm />
       </div>
