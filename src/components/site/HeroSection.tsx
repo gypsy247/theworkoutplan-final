@@ -24,7 +24,7 @@ function goToConsultation(event: MouseEvent<HTMLAnchorElement>) {
     if (off > 40) aim();
     if (++tries >= 8 || off <= 40) {
       window.clearInterval(check);
-      form.querySelector<HTMLInputElement>("input:not([type=hidden])")?.focus({ preventScroll: true });
+      form.querySelector<HTMLInputElement>("input[name=name]")?.focus({ preventScroll: true });
     }
   }, 450);
 }
