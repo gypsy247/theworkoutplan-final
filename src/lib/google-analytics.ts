@@ -3,9 +3,17 @@
 // page_view. Key actions are picked up by one delegated listener, the same way meta-pixel.ts works.
 export const GA_MEASUREMENT_ID = "G-812LKH9WN4";
 
+// Google Ads conversion tracking (account 933-946-8074). gtag.js loaded for GA4 also serves this ID.
+export const GOOGLE_ADS_ID = "AW-10945368375";
+const ADS_CONVERSIONS = {
+  lead: "EbfLCODUzMYdELeilOMo", // Website - Consultation form submitted
+  booking: "Ja95COPUzMYdELeilOMo", // Website - Acuity booking completed
+  phone: "HuIlCObUzMYdELeilOMo", // Website - Phone number tapped
+} as const;
+
 // Runs in <head> after consentDefaults, which already defines window.gtag and dataLayer.
 // The router re-runs head scripts on every navigation, so the flag keeps this to one load.
-export const gaBase = `(function(){if(location.pathname.replace(/\\/$/,"")==="/admin"||window.top!==window.self||window.__twpGa)return;window.__twpGa=1;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}";document.head.appendChild(s);window.gtag=window.gtag||function(){(window.dataLayer=window.dataLayer||[]).push(arguments)};gtag("js",new Date());gtag("config","${GA_MEASUREMENT_ID}");})();`;
+export const gaBase = `(function(){if(location.pathname.replace(/\\/$/,"")==="/admin"||window.top!==window.self||window.__twpGa)return;window.__twpGa=1;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}";document.head.appendChild(s);window.gtag=window.gtag||function(){(window.dataLayer=window.dataLayer||[]).push(arguments)};gtag("js",new Date());gtag("config","${GA_MEASUREMENT_ID}");gtag("config","${GOOGLE_ADS_ID}");})();`;
 
 type Params = Record<string, string | number | undefined>;
 
@@ -21,6 +29,19 @@ export function trackGaEvent(name: string, params: Params = {}) {
   try {
     (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("event", name, {
       page_path: window.location.pathname,
+      ...params,
+    });
+  } catch {
+    /* Tracking must never interrupt the site. */
+  }
+}
+
+// Real leads only: a delivered consultation form, a completed Acuity booking, or a tap on the phone number.
+export function trackAdsConversion(kind: keyof typeof ADS_CONVERSIONS, params: Params = {}) {
+  if (!enabled()) return;
+  try {
+    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("event", "conversion", {
+      send_to: `${GOOGLE_ADS_ID}/${ADS_CONVERSIONS[kind]}`,
       ...params,
     });
   } catch {
@@ -62,6 +83,7 @@ export function watchGaActions() {
 
     if (/^tel:/i.test(href) || /^sms:/i.test(href)) {
       trackGaEvent("contact_click", { contact_method: /^sms:/i.test(href) ? "sms" : "phone", button_location: locationOf(control) });
+      if (/^tel:/i.test(href)) trackAdsConversion("phone");
     } else if (/^mailto:/i.test(href)) {
       trackGaEvent("contact_click", { contact_method: "email", button_location: locationOf(control) });
     } else if (/acuityscheduling\.com/i.test(href)) {
@@ -91,12 +113,14 @@ export function watchGaActions() {
     const data = event.data as { type?: unknown; appointment?: unknown; price?: unknown } | null;
     if (!data || data.type !== "twp_booking_complete") return;
     const price = Number(data.price);
+    const paid = Number.isFinite(price) && price > 0;
     trackGaEvent("booking_complete", {
       booking_method: "acuity_embed",
       appointment_type: typeof data.appointment === "string" && !data.appointment.startsWith("%") ? data.appointment.slice(0, 100) : undefined,
-      value: Number.isFinite(price) && price > 0 ? price : undefined,
-      currency: Number.isFinite(price) && price > 0 ? "USD" : undefined,
+      value: paid ? price : undefined,
+      currency: paid ? "USD" : undefined,
     });
+    trackAdsConversion("booking", paid ? { value: price, currency: "USD" } : {});
   };
 
   document.addEventListener("click", click, true);
