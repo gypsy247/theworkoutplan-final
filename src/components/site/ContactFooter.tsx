@@ -4,6 +4,7 @@ import { ConsultationForm } from "./ConsultationForm";
 import { useLiveContent } from "@/lib/live-content";
 import { PHONE, PHONE_HREF, Stars } from "./brand";
 import { getSocialList } from "./social";
+import { SERVICE_NAV } from "@/data/servicePages";
 
 export function ContactDetails() {
   const { site } = useLiveContent();
@@ -99,6 +100,7 @@ export function Footer() {
           <h4 className={head}>Programs</h4>
           <ul className="space-y-2 text-sm">
             {programs.map((p) => <li key={p}><Link to="/pricing" className={link}>{p}</Link></li>)}
+            {SERVICE_NAV.map((s) => <li key={s.to}><Link to={s.to} className={link}>{s.label}</Link></li>)}
           </ul>
         </div>
         <div>

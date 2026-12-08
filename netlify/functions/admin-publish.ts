@@ -13,7 +13,7 @@ export default async (request: Request) => {
     if (action === 'image') {
       try {
         const { bytes, contentType } = await fetchImage(githubRequest(env), url.searchParams.get('path'));
-        return new Response(bytes, { status: 200, headers: { 'content-type': contentType, 'cache-control': 'public, max-age=31536000, immutable' } });
+        return new Response(bytes, { status: 200, headers: { 'content-type': contentType, 'cache-control': 'public, max-age=31536000, immutable', 'netlify-cdn-cache-control': 'public, max-age=31536000, immutable' } });
       } catch (error) {
         return json(404, { error: publishErrorMessage(error instanceof Error ? error.message : null, error instanceof GitHubError ? error.status : undefined, 'Photo is unavailable.') });
       }

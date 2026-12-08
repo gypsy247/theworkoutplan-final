@@ -21,11 +21,15 @@ import { Route as FitnessArticlesRouteImport } from './routes/fitness-articles'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GroupPersonalTrainingRouteImport } from './routes/group-personal-training'
 import { Route as HighProteinVeganRecipesRouteImport } from './routes/high-protein-vegan-recipes'
+import { Route as KickboxingWilliamsburgRouteImport } from './routes/kickboxing-williamsburg'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as OnbeatPilatesRouteImport } from './routes/onbeat-pilates'
+import { Route as PersonalTrainingBrooklynRouteImport } from './routes/personal-training-brooklyn'
+import { Route as PersonalTrainingGreenpointRouteImport } from './routes/personal-training-greenpoint'
 import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PrivateGymWilliamsburgRouteImport } from './routes/private-gym-williamsburg'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
@@ -93,6 +97,11 @@ const HighProteinVeganRecipesRoute = HighProteinVeganRecipesRouteImport.update({
   path: '/high-protein-vegan-recipes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KickboxingWilliamsburgRoute = KickboxingWilliamsburgRouteImport.update({
+  id: '/kickboxing-williamsburg',
+  path: '/kickboxing-williamsburg',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
@@ -103,6 +112,18 @@ const OnbeatPilatesRoute = OnbeatPilatesRouteImport.update({
   path: '/onbeat-pilates',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PersonalTrainingBrooklynRoute =
+  PersonalTrainingBrooklynRouteImport.update({
+    id: '/personal-training-brooklyn',
+    path: '/personal-training-brooklyn',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PersonalTrainingGreenpointRoute =
+  PersonalTrainingGreenpointRouteImport.update({
+    id: '/personal-training-greenpoint',
+    path: '/personal-training-greenpoint',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PhotosRoute = PhotosRouteImport.update({
   id: '/photos',
   path: '/photos',
@@ -116,6 +137,11 @@ const PricingRoute = PricingRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivateGymWilliamsburgRoute = PrivateGymWilliamsburgRouteImport.update({
+  id: '/private-gym-williamsburg',
+  path: '/private-gym-williamsburg',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -162,11 +188,15 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/group-personal-training': typeof GroupPersonalTrainingRoute
   '/high-protein-vegan-recipes': typeof HighProteinVeganRecipesRoute
+  '/kickboxing-williamsburg': typeof KickboxingWilliamsburgRoute
   '/membership': typeof MembershipRoute
   '/onbeat-pilates': typeof OnbeatPilatesRoute
+  '/personal-training-brooklyn': typeof PersonalTrainingBrooklynRoute
+  '/personal-training-greenpoint': typeof PersonalTrainingGreenpointRoute
   '/photos': typeof PhotosRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-gym-williamsburg': typeof PrivateGymWilliamsburgRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/terms-of-service': typeof TermsOfServiceRoute
@@ -187,11 +217,15 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/group-personal-training': typeof GroupPersonalTrainingRoute
   '/high-protein-vegan-recipes': typeof HighProteinVeganRecipesRoute
+  '/kickboxing-williamsburg': typeof KickboxingWilliamsburgRoute
   '/membership': typeof MembershipRoute
   '/onbeat-pilates': typeof OnbeatPilatesRoute
+  '/personal-training-brooklyn': typeof PersonalTrainingBrooklynRoute
+  '/personal-training-greenpoint': typeof PersonalTrainingGreenpointRoute
   '/photos': typeof PhotosRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-gym-williamsburg': typeof PrivateGymWilliamsburgRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/terms-of-service': typeof TermsOfServiceRoute
@@ -213,11 +247,15 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/group-personal-training': typeof GroupPersonalTrainingRoute
   '/high-protein-vegan-recipes': typeof HighProteinVeganRecipesRoute
+  '/kickboxing-williamsburg': typeof KickboxingWilliamsburgRoute
   '/membership': typeof MembershipRoute
   '/onbeat-pilates': typeof OnbeatPilatesRoute
+  '/personal-training-brooklyn': typeof PersonalTrainingBrooklynRoute
+  '/personal-training-greenpoint': typeof PersonalTrainingGreenpointRoute
   '/photos': typeof PhotosRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/private-gym-williamsburg': typeof PrivateGymWilliamsburgRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/terms-of-service': typeof TermsOfServiceRoute
@@ -240,11 +278,15 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/group-personal-training'
     | '/high-protein-vegan-recipes'
+    | '/kickboxing-williamsburg'
     | '/membership'
     | '/onbeat-pilates'
+    | '/personal-training-brooklyn'
+    | '/personal-training-greenpoint'
     | '/photos'
     | '/pricing'
     | '/privacy-policy'
+    | '/private-gym-williamsburg'
     | '/reset-password'
     | '/reviews'
     | '/terms-of-service'
@@ -265,11 +307,15 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/group-personal-training'
     | '/high-protein-vegan-recipes'
+    | '/kickboxing-williamsburg'
     | '/membership'
     | '/onbeat-pilates'
+    | '/personal-training-brooklyn'
+    | '/personal-training-greenpoint'
     | '/photos'
     | '/pricing'
     | '/privacy-policy'
+    | '/private-gym-williamsburg'
     | '/reset-password'
     | '/reviews'
     | '/terms-of-service'
@@ -290,11 +336,15 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/group-personal-training'
     | '/high-protein-vegan-recipes'
+    | '/kickboxing-williamsburg'
     | '/membership'
     | '/onbeat-pilates'
+    | '/personal-training-brooklyn'
+    | '/personal-training-greenpoint'
     | '/photos'
     | '/pricing'
     | '/privacy-policy'
+    | '/private-gym-williamsburg'
     | '/reset-password'
     | '/reviews'
     | '/terms-of-service'
@@ -316,11 +366,15 @@ export interface RootRouteChildren {
   GalleryRoute: typeof GalleryRoute
   GroupPersonalTrainingRoute: typeof GroupPersonalTrainingRoute
   HighProteinVeganRecipesRoute: typeof HighProteinVeganRecipesRoute
+  KickboxingWilliamsburgRoute: typeof KickboxingWilliamsburgRoute
   MembershipRoute: typeof MembershipRoute
   OnbeatPilatesRoute: typeof OnbeatPilatesRoute
+  PersonalTrainingBrooklynRoute: typeof PersonalTrainingBrooklynRoute
+  PersonalTrainingGreenpointRoute: typeof PersonalTrainingGreenpointRoute
   PhotosRoute: typeof PhotosRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  PrivateGymWilliamsburgRoute: typeof PrivateGymWilliamsburgRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewsRoute: typeof ReviewsRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
@@ -415,6 +469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HighProteinVeganRecipesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kickboxing-williamsburg': {
+      id: '/kickboxing-williamsburg'
+      path: '/kickboxing-williamsburg'
+      fullPath: '/kickboxing-williamsburg'
+      preLoaderRoute: typeof KickboxingWilliamsburgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/membership': {
       id: '/membership'
       path: '/membership'
@@ -427,6 +488,20 @@ declare module '@tanstack/react-router' {
       path: '/onbeat-pilates'
       fullPath: '/onbeat-pilates'
       preLoaderRoute: typeof OnbeatPilatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personal-training-brooklyn': {
+      id: '/personal-training-brooklyn'
+      path: '/personal-training-brooklyn'
+      fullPath: '/personal-training-brooklyn'
+      preLoaderRoute: typeof PersonalTrainingBrooklynRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personal-training-greenpoint': {
+      id: '/personal-training-greenpoint'
+      path: '/personal-training-greenpoint'
+      fullPath: '/personal-training-greenpoint'
+      preLoaderRoute: typeof PersonalTrainingGreenpointRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/photos': {
@@ -448,6 +523,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/private-gym-williamsburg': {
+      id: '/private-gym-williamsburg'
+      path: '/private-gym-williamsburg'
+      fullPath: '/private-gym-williamsburg'
+      preLoaderRoute: typeof PrivateGymWilliamsburgRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -508,11 +590,15 @@ const rootRouteChildren: RootRouteChildren = {
   GalleryRoute: GalleryRoute,
   GroupPersonalTrainingRoute: GroupPersonalTrainingRoute,
   HighProteinVeganRecipesRoute: HighProteinVeganRecipesRoute,
+  KickboxingWilliamsburgRoute: KickboxingWilliamsburgRoute,
   MembershipRoute: MembershipRoute,
   OnbeatPilatesRoute: OnbeatPilatesRoute,
+  PersonalTrainingBrooklynRoute: PersonalTrainingBrooklynRoute,
+  PersonalTrainingGreenpointRoute: PersonalTrainingGreenpointRoute,
   PhotosRoute: PhotosRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  PrivateGymWilliamsburgRoute: PrivateGymWilliamsburgRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ReviewsRoute: ReviewsRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,

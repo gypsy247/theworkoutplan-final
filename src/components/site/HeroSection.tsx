@@ -11,7 +11,7 @@ const SHOW_HERO_FORM = false;
 
 // Lazy images and the reviews widget grow while the page scrolls down to the form, so a plain
 // #consultation jump stops short. Scroll, then re-aim until the form stays put.
-function goToConsultation(event: MouseEvent<HTMLAnchorElement>) {
+export function goToConsultation(event: MouseEvent<HTMLAnchorElement>) {
   const form = document.getElementById("consultation");
   if (!form) return;
   event.preventDefault();

@@ -83,6 +83,37 @@ export async function prepareImage(file: File): Promise<PendingImage> {
   return { path: `public/images/${name}-${crypto.randomUUID()}.${extension}`, content: bytesToBase64(new Uint8Array(await file.arrayBuffer())) };
 }
 
+const INLINE_IMAGE = /^data:image\/(jpeg|png|webp|gif);base64,([A-Za-z0-9+/=]+)$/;
+const INLINE_EXTENSION: Record<string, string> = { jpeg: 'jpg', png: 'png', webp: 'webp', gif: 'gif' };
+
+/**
+ * Moves photos the Studio holds as data URLs out of the site JSON: each becomes a file under
+ * public/images in the same commit, and the JSON keeps its repository URL (served at once by the
+ * image proxy, no rebuild). Keeps the content file the public site downloads small.
+ */
+export function extractInlineImages(draft: EditorDraft, newId: () => string = () => crypto.randomUUID()): { draft: EditorDraft; images: PendingImage[] } {
+  const images: PendingImage[] = [];
+  const seen = new Map<string, string>();
+  const walk = (value: unknown): unknown => {
+    if (typeof value === 'string') {
+      const match = INLINE_IMAGE.exec(value);
+      if (!match) return value;
+      let url = seen.get(value);
+      if (!url) {
+        const path = `public/images/photo-${newId()}.${INLINE_EXTENSION[match[1]!]}`;
+        images.push({ path, content: match[2]! });
+        url = rawImageUrl(path);
+        seen.set(value, url);
+      }
+      return url;
+    }
+    if (Array.isArray(value)) return value.map(walk);
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, walk(item)]));
+    return value;
+  };
+  return { draft: { ...draft, site: walk(draft.site) as EditorDraft['site'] }, images };
+}
+
 export async function isReleaseLive(releaseId: string): Promise<boolean> {
   const response = await fetch(`/studio-version.json?release=${encodeURIComponent(releaseId)}&t=${Date.now()}`, { cache: 'no-store' });
   if (!response.ok) return false;

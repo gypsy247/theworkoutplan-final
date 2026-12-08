@@ -8,6 +8,8 @@ const navLinks = [
   { label: "The Plan", to: "/the-plan" },
   { label: "Trainers", to: "/trainers" },
   { label: "Pricing", to: "/pricing" },
+  { label: "Kickboxing", to: "/kickboxing-williamsburg" },
+  { label: "Private Gym", to: "/private-gym-williamsburg" },
   { label: "Gallery", to: "/gallery" },
   { label: "Reviews", to: "/reviews" },
   { label: "FAQ", to: "/faq" },
@@ -32,24 +34,24 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 md:px-6 md:py-4 lg:flex lg:justify-between lg:gap-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3 md:px-6 md:py-4 xl:flex xl:justify-between xl:gap-4">
           <Link to="/" className="flex min-w-0 items-center gap-2 font-display text-lg font-extrabold tracking-tight">
             <img src={SITE.logoImage} alt="The Workout Plant logo" className="h-9 w-9 shrink-0 rounded-full object-cover" />
             <span>The Workout Plant</span>
           </Link>
-          <nav className="hidden items-center gap-4 text-sm text-muted-foreground lg:flex">{items}</nav>
+          <nav className="hidden items-center gap-4 whitespace-nowrap text-sm text-muted-foreground xl:flex">{items}</nav>
           <div className="flex items-center gap-3">
             <a href={PHONE_HREF} className="hidden items-center gap-2 text-sm font-semibold xl:flex">
               <Phone className="h-4 w-4 text-primary" /> {PHONE}
             </a>
             <Button asChild size="sm" className="rounded-lg"><Link to="/book-a-session">Book a Session</Link></Button>
-            <Button aria-label="Menu" variant="outline" size="icon" onClick={() => setMobile((m) => !m)} className="rounded-lg lg:hidden">
+            <Button aria-label="Menu" variant="outline" size="icon" onClick={() => setMobile((m) => !m)} className="rounded-lg xl:hidden">
               {mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
         </div>
         {mobile && (
-          <nav className="flex flex-col gap-4 border-t border-border px-6 py-4 text-muted-foreground lg:hidden">
+          <nav className="flex flex-col gap-4 border-t border-border px-6 py-4 text-muted-foreground xl:hidden">
             {items}
             <a href={PHONE_HREF} className="font-semibold text-foreground">{PHONE}</a>
           </nav>

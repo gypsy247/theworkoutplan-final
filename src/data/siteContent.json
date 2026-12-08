@@ -263,6 +263,10 @@
   ],
   "faqs": [
     {
+      "question": "Is the studio private?",
+      "answer": "Yes. Every session is private and one-on-one. The training floor at 139 Frost St is reserved for one client at a time, so it's you and your trainer for the full 60 minutes, with no waiting for equipment."
+    },
+    {
       "question": "How often do I need to train to see results?",
       "answer": "We recommend most clients train two to three times per week, depending on their goals."
     },
@@ -283,12 +287,24 @@
       "answer": "139 Frost St, Brooklyn, NY 11211 in Williamsburg."
     },
     {
+      "question": "Is the studio near the L train?",
+      "answer": "Yes. We're about a 6-minute walk from Graham Av (L) and about 10 minutes from Lorimer St (L). Coming from Greenpoint, take the G to Metropolitan Av and walk 10 to 13 minutes."
+    },
+    {
       "question": "How do I know which trainer to choose?",
       "answer": "Choose Head Coach Izzy for advanced strength training, specific athletic or physique goals, or more complex training needs. His specialty modality is kickboxing.\n\nChoose Analine for strength and conditioning, fat loss guidance from someone with firsthand experience, or a movement specialist with a background in dance and acting. Her specialty modality is HIIT Mat Pilates.\n\nChoose Dev for strength and conditioning, building confidence and consistency, or a supportive approach to developing healthier habits. Her specialty modality is Inferno Pilates.\n\nAll sessions are private, one-on-one, and 60 minutes long."
     },
     {
       "question": "Will there be an initial consultation with my trainer?",
-      "answer": "Yes. Once you book your first session, your trainer which reach out to you with an  onboarding questionnaire and to discuss your needs and goals."
+      "answer": "Yes. Once you book your first session, your trainer will reach out to you with an onboarding questionnaire and to discuss your needs and goals."
+    },
+    {
+      "question": "What happens in my first session?",
+      "answer": "It's a full 60-minute private session. Your trainer will already have your onboarding questionnaire, so the session starts from your goals and anything you've told us about injuries or limitations.\n\nIf you'd like to talk first, request a free consultation and Coach Izzy will reply personally."
+    },
+    {
+      "question": "Do you train beginners or people with injuries?",
+      "answer": "Yes. Many clients start with no gym experience, and many come to us with a knee, back or shoulder that has been bothering them. Tell us about it before your first session and your trainer will plan around it.\n\nWe're trainers, not doctors. For a new or serious injury, check with your doctor or physical therapist first."
     },
     {
       "question": "Is there a locker room or shower?",
@@ -302,7 +318,7 @@
     "late": "Arrivals 15+ minutes late are charged in full. Arrivals 10+ minutes late may result in a shortened session.",
     "philosophy": "Our evidence-based foundation: 2–4 strength sessions per week using compound movements (1–2 reps from failure), paired with ~0.7g of protein per pound of goal bodyweight."
   },
-  "updatedAt": 1795473460728,
+  "updatedAt": 1796743933816,
   "editorial": {
     "hero": {
       "eyebrow": "139 Frost St • Williamsburg, Brooklyn",

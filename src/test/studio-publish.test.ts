@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { publishRepository, connectRepository, encodeUtf8, isReleaseLive, repositoryRequest } from '@/lib/netlify-publish';
+import { publishRepository, connectRepository, encodeUtf8, extractInlineImages, isReleaseLive, rawImageUrl, repositoryRequest } from '@/lib/netlify-publish';
 import { createEditorDraft } from '@/lib/admin-content';
 describe('GitHub publishing', () => {
   it('blocks stale deployed content from overwriting newer GitHub data', async () => {
@@ -46,5 +46,26 @@ describe('GitHub publishing', () => {
     expect(fetcher.mock.calls[0]?.[0]).toBe('/.netlify/git/github/git/ref/heads/main');
     expect(fetcher.mock.calls[0]?.[1].headers.Authorization).toBe('Bearer test-token');
     vi.unstubAllGlobals();
+  });
+  it('moves uploaded data-URL photos out of the JSON into image files', () => {
+    const draft = createEditorDraft();
+    const before = JSON.stringify(draft);
+    draft.site.facilityImage = 'data:image/jpeg;base64,AAAA';
+    draft.site.studioPhotos[0]!.image = 'data:image/jpeg;base64,AAAA';
+    draft.site.trainers[0]!.image = 'data:image/png;base64,BBBB';
+    draft.site.trainingVideoUrl = 'data:video/mp4;base64,CCCC';
+    let id = 0;
+    const result = extractInlineImages(draft, () => `id${++id}`);
+    expect(result.images).toEqual([
+      { path: 'public/images/photo-id1.jpg', content: 'AAAA' },
+      { path: 'public/images/photo-id2.png', content: 'BBBB' },
+    ]);
+    expect(result.draft.site.facilityImage).toBe(rawImageUrl('public/images/photo-id1.jpg'));
+    expect(result.draft.site.studioPhotos[0]!.image).toBe(rawImageUrl('public/images/photo-id1.jpg'));
+    expect(result.draft.site.trainers[0]!.image).toBe(rawImageUrl('public/images/photo-id2.png'));
+    expect(result.draft.site.trainingVideoUrl).toBe('data:video/mp4;base64,CCCC');
+    expect(JSON.stringify(result.draft)).not.toContain('data:image/');
+    expect(draft.site.facilityImage).toBe('data:image/jpeg;base64,AAAA');
+    expect(extractInlineImages(JSON.parse(before)).images).toEqual([]);
   });
 });

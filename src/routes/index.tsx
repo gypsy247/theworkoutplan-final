@@ -8,12 +8,13 @@ import { TrainersSection } from "@/components/site/TrainersSection";
 import { PricingSection } from "@/components/site/PricingSection";
 import { ResourcesSection } from "@/components/site/ResourcesSection";
 import { FaqSection } from "@/components/site/FaqSection";
-import { GYM_SCHEMA, pageHead } from "@/lib/site-seo";
+import { gymSchema, jsonLd, pageHead } from "@/lib/site-seo";
+import { getLiveContent } from "@/lib/live-content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     ...pageHead("/", "Personal Trainer in Williamsburg, Brooklyn | The Workout Plant", "Located in Williamsburg, Brooklyn, The Workout Plant offers 1-on-1 strength training, kickboxing and plant-based nutrition coaching with Trainer Izzy Jacobus at 139 Frost St."),
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(GYM_SCHEMA) }],
+    scripts: [jsonLd(gymSchema(getLiveContent().site))],
   }),
   component: Index,
 });

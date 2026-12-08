@@ -3,7 +3,7 @@ import { LoaderCircle, CloudUpload } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { serializeExports, validateDraft, type EditorDraft } from '@/lib/admin-content';
-import type { PendingImage } from '@/lib/netlify-publish';
+import { extractInlineImages, type PendingImage } from '@/lib/netlify-publish';
 import { ADMIN_ENDPOINT, readError, useStudioSession } from './StudioSession';
 import { stampContent } from '@/lib/published-content';
 import { rememberPublishedContent } from '@/lib/live-content';
@@ -16,8 +16,10 @@ export function PublisherControls({ draft, images, onPublished, onBusy }: { draf
     if (invalid) { toast.error(invalid); return; }
     setBusy(true); onBusy(true);
     try {
-      const files = serializeExports(stampContent(draft)).map(file => ({ path: `src/data/${file.filename}`, content: file.content }));
-      const response = await fetch(ADMIN_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.token}` }, body: JSON.stringify({ action: 'publish', files, images, releaseId: crypto.randomUUID() }) });
+      // Uploaded photos leave the JSON here and are committed as image files instead.
+      const extracted = extractInlineImages(draft);
+      const files = serializeExports(stampContent(extracted.draft)).map(file => ({ path: `src/data/${file.filename}`, content: file.content }));
+      const response = await fetch(ADMIN_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.token}` }, body: JSON.stringify({ action: 'publish', files, images: [...images, ...extracted.images], releaseId: crypto.randomUUID() }) });
       if (response.status === 401) { session.logout(); throw new Error(await readError(response, 'Please sign in again.')); }
       if (!response.ok) throw new Error(await readError(response, 'Publishing failed.'));
       const result = await response.json();

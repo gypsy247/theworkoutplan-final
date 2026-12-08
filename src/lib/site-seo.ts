@@ -34,6 +34,13 @@ export const GYM_SCHEMA = {
     postalCode: "11211",
     addressCountry: "US",
   },
+  geo: { "@type": "GeoCoordinates", latitude: 40.71809, longitude: -73.94561 },
+  hasMap: "https://www.google.com/maps/search/?api=1&query=The+Workout+Plant+139+Frost+St+Brooklyn+NY+11211",
+  image: SHARE_IMAGE,
+  logo: `${SITE_ORIGIN}/images/logo-white.png`,
+  description: "Private 1-on-1 personal training studio in Williamsburg, Brooklyn: strength training, kickboxing and nutrition coaching, one client at a time.",
+  founder: { "@type": "Person", name: "Izzy Jacobus" },
+  areaServed: ["Williamsburg", "East Williamsburg", "Greenpoint", "Brooklyn"].map((name) => ({ "@type": "Place", name })),
   openingHours: "Mo-Su 06:00-21:00",
   aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "70" },
   sameAs: [
@@ -42,3 +49,48 @@ export const GYM_SCHEMA = {
     "https://www.tiktok.com/@theworkoutplant",
   ],
 };
+
+type SchemaSite = {
+  pricingTiers: { name: string; price: number; description: string }[];
+  trainers: { name: string; role: string; image: string }[];
+};
+
+/** Business schema plus the prices and trainers currently in the site content. */
+export function gymSchema(site: SchemaSite) {
+  const tiers = site.pricingTiers.filter((tier) => tier.price > 0);
+  const prices = tiers.map((tier) => tier.price);
+  return {
+    ...GYM_SCHEMA,
+    ...(prices.length ? { priceRange: `$${Math.min(...prices)}-$${Math.max(...prices)}` } : {}),
+    employee: site.trainers.map((trainer) => ({
+      "@type": "Person",
+      name: trainer.name,
+      jobTitle: trainer.role.trim(),
+      ...(trainer.image.startsWith("/images/") ? { image: `${SITE_ORIGIN}${trainer.image}` } : {}),
+    })),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "1-on-1 training sessions",
+      itemListElement: tiers.map((tier) => ({
+        "@type": "Offer",
+        price: tier.price,
+        priceCurrency: "USD",
+        itemOffered: { "@type": "Service", name: tier.name, description: tier.description },
+      })),
+    },
+  };
+}
+
+export function faqSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
+export const jsonLd = (data: object) => ({ type: "application/ld+json", children: JSON.stringify(data) });
