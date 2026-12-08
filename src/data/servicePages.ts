@@ -56,7 +56,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
       serviceType: "Kickboxing training",
       h1: "1-on-1 Kickboxing Training in Williamsburg",
       intro: "Learn to punch, kick, knee and block with a coach holding the pads and nobody else on the floor. Kickboxing is Head Coach Izzy Jacobus's specialty, and it's part of his 60-minute private sessions alongside strength training.",
-      image: { src: "/images/service-kickboxing.jpg", alt: "A client kicks the heavy bag while Coach Izzy steadies it at The Workout Plant", width: 960, height: 720 },
+      image: { src: "/images/service-kickboxing.webp", alt: "A client kicks the heavy bag while Coach Izzy steadies it at The Workout Plant", width: 960, height: 720 },
       blocks: [
         {
           heading: "What a session looks like",
@@ -106,7 +106,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
     serviceType: "Private gym personal training",
     h1: "Private Gym in Williamsburg, One Client at a Time",
     intro: "The training floor at 139 Frost St is reserved for one client at a time. You get your own coach for 60 minutes, and nobody is waiting for your bench.",
-    image: { src: "/images/service-private-gym.jpg", alt: "The empty training floor at The Workout Plant: benches, dumbbell racks and a barbell", width: 960, height: 720 },
+    image: { src: "/images/service-private-gym.webp", alt: "The empty training floor at The Workout Plant: benches, dumbbell racks and a barbell", width: 960, height: 720 },
     blocks: [
       {
         heading: "What private means here",
@@ -155,7 +155,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
       serviceType: "Personal training",
       h1: "Personal Training near Greenpoint, Brooklyn",
       intro: "The Workout Plant is a private 1-on-1 training studio at 139 Frost St in Williamsburg, about a 10-minute walk from McCarren Park. If you live in Greenpoint and want a coach and a floor to yourself, we're close.",
-      image: { src: "/images/service-greenpoint.jpg", alt: "Coach Izzy training a client one-on-one at The Workout Plant", width: 960, height: 720 },
+      image: { src: "/images/service-greenpoint.webp", alt: "Coach Izzy training a client one-on-one at The Workout Plant", width: 960, height: 720 },
       blocks: [
         {
           heading: "Getting here from Greenpoint",
@@ -201,7 +201,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
       serviceType: "Personal training",
       h1: "Private Personal Training in Brooklyn",
       intro: `The Workout Plant is a private training studio in Williamsburg with three coaches and one client on the floor at a time. Clients rate us ${rating} on Google across ${reviewCount} reviews.`,
-      image: { src: "/images/service-brooklyn.jpg", alt: "Coach Izzy spotting a client on the leg press at The Workout Plant in Brooklyn", width: 960, height: 720 },
+      image: { src: "/images/service-brooklyn.webp", alt: "Coach Izzy spotting a client on the leg press at The Workout Plant in Brooklyn", width: 960, height: 720 },
       blocks: [
         {
           heading: "Three trainers, one plan",
