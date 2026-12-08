@@ -46,7 +46,7 @@ describe("Low-friction consultation rules", () => {
 });
 
 describe("Required public rates", () => {
-  it.each([["izzy", 170], ["analine", 115], ["dev", 95], ["virtual", 150]] as const)("prices %s at $%s", (id, price) => {
+  it.each([["izzy", 170], ["analine", 130], ["dev", 110], ["virtual", 150]] as const)("prices %s at $%s", (id, price) => {
     expect(site.pricingTiers.find((tier) => tier.id === id)?.price).toBe(price);
   });
   it("offers no small group tier", () => expect(site.pricingTiers.some((tier) => /group/i.test(tier.name))).toBe(false));

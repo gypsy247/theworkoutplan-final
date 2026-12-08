@@ -27,7 +27,7 @@ describe("Studio content editor", () => {
     draft.blog.articles = moveItem(draft.blog.articles, 0, 1);
     expect(draft.blog.articles[1]).toEqual(original);
     draft.blog.articles.splice(1, 1);
-    expect(JSON.parse(serializeExports(draft)[1]?.content ?? '{}').articles).toHaveLength(7);
+    expect(JSON.parse(serializeExports(draft)[1]?.content ?? '{}').articles).toHaveLength(8);
   });
   it("accepts only the requested four-digit PIN 1390", () => {
     expect(isValidEditorPin("1390")).toBe(true);
@@ -40,7 +40,7 @@ describe("Studio content editor", () => {
     const files = serializeExports(edited);
     expect(files.map((file) => file.filename)).toEqual(["siteContent.json", "articles.json"]);
     expect(JSON.parse(files[0]?.content ?? "{}").pricingTiers[0].price).toBe(175);
-    expect(JSON.parse(files[1]?.content ?? "{}").articles).toHaveLength(8);
+    expect(JSON.parse(files[1]?.content ?? "{}").articles).toHaveLength(9);
   });
   it("creates articles with unique usable slugs", () => {
     const articles = createEditorDraft().blog.articles;

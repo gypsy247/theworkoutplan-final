@@ -5,7 +5,7 @@ describe("Private studio services", () => {
   it("offers only the four requested one-on-one tiers", () => {
     expect(TIERS.map((tier) => tier.id)).toEqual(["izzy", "analine", "dev", "virtual"]);
   });
-  it.each([["izzy", 170], ["analine", 115], ["dev", 95], ["virtual", 150]])("prices %s at $%s", (id, price) => {
+  it.each([["izzy", 170], ["analine", 130], ["dev", 110], ["virtual", 150]])("prices %s at $%s", (id, price) => {
     expect(TIERS.find((tier) => tier.id === id)?.price).toBe(price);
   });
   it("sessions last one hour", () => expect(BOOKING_RULES.sessionMinutes).toBe(60));
