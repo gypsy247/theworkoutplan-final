@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useLiveContent } from "@/lib/live-content";
 import { useEditorial } from "@/lib/editorial";
 
-export function PricingSection() {
+export function PricingSection({ title }: { title?: string }) {
+  const H = title ? "h1" : "h2";
   const tiers = useLiveContent().site.pricingTiers;
   const copy = useEditorial().pricing;
   const TIERS = tiers;
@@ -13,7 +14,7 @@ export function PricingSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-primary">{copy.eyebrow}</p>
-          <h2 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">{copy.heading}</h2>
+          <H className="page-h1 mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">{title ?? copy.heading}</H>
           <p className="mt-4 text-lg text-muted-foreground">{copy.subheading}</p>
         </div>
         <div className="mobile-stack-grid mt-8 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-2 md:gap-6 xl:grid-cols-3">

@@ -16,7 +16,7 @@ export function VideoShowcase() {
         <div className="relative mt-10 overflow-hidden rounded-lg border border-border">
           <div className="relative w-full bg-secondary">
             {info.kind === "embed" ? (
-              <iframe src={info.src} title="Watch How We Train — The Workout Plant" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen className="aspect-video w-full border-0" />
+              <iframe src={info.src} loading="lazy" title="Watch How We Train — The Workout Plant" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen className="aspect-video w-full border-0" />
             ) : info.kind === "file" ? (
               <TrainingVideoPlayer url={videoUrl} title="Watch How We Train — The Workout Plant" />
             ) : (

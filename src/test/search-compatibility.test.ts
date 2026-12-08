@@ -24,7 +24,7 @@ describe("Indexed URL compatibility", () => {
   });
   it("self-references the requested canonical domain", () => {
     expect(pageHead("/membership", "Membership", "Account").links).toEqual([
-      { rel: "canonical", href: "https://www.theworkoutplant.com/membership" },
+      { rel: "canonical", href: "https://theworkoutplant.com/membership" },
     ]);
   });
 });

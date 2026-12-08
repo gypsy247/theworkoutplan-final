@@ -23,6 +23,9 @@ import { ConsultationSection } from "../components/site/ConsultationSection";
 import { consentDefaults } from "../lib/consent-defaults";
 import { metaPixelBase, trackMetaPageView, watchMetaActions } from "../lib/meta-pixel";
 import { gaBase, watchGaActions } from "../lib/google-analytics";
+import { SHARE_IMAGE } from "../lib/site-seo";
+
+const FONTS_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap";
 
 function NotFoundComponent() {
   return (
@@ -86,10 +89,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    scripts: [{ children: consentDefaults }, { children: gaBase }, { children: metaPixelBase }],
+    scripts: [{ children: `document.getElementById("site-fonts").media="all"` }, { children: consentDefaults }, { children: gaBase }, { children: metaPixelBase }],
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { property: "og:image", content: SHARE_IMAGE },
+      { name: "twitter:image", content: SHARE_IMAGE },
     ],
     links: [
       {
@@ -98,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" },
+      { rel: "stylesheet", href: FONTS_CSS, media: "print", id: "site-fonts" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),

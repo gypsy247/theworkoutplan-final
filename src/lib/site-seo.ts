@@ -1,4 +1,6 @@
-export const SITE_ORIGIN = "https://www.theworkoutplant.com";
+export const SITE_ORIGIN = "https://theworkoutplant.com";
+
+export const SHARE_IMAGE = `${SITE_ORIGIN}/images/share.jpg`;
 
 export function pageHead(path: string, title: string, description: string, type = "website") {
   const url = `${SITE_ORIGIN}${path}`;

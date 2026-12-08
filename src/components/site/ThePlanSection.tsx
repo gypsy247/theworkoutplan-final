@@ -5,7 +5,8 @@ import { StudioGallery } from "./StudioGallery";
 const pillarIcons = [Dumbbell, Salad, MessageCircle];
 const tagIcons = [LineChart, UtensilsCrossed, Plane, BookOpen];
 
-export function ThePlanSection() {
+export function ThePlanSection({ title }: { title?: string }) {
+  const H = title ? "h1" : "h2";
   const { site } = useLiveContent();
   const THE_PLAN = site.thePlan;
   const pillars = site.pillars.map((p, i) => ({
@@ -20,9 +21,9 @@ export function ThePlanSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-primary">{THE_PLAN.badge}</p>
-          <h2 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
-            {THE_PLAN.headline}
-          </h2>
+          <H className="page-h1 mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
+            {title ?? THE_PLAN.headline}
+          </H>
           <p className="mt-4 text-lg text-muted-foreground">
             {THE_PLAN.intro}
           </p>

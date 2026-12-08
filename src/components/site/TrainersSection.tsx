@@ -1,15 +1,16 @@
 import { useLiveContent } from "@/lib/live-content";
 
-export function TrainersSection() {
+export function TrainersSection({ title }: { title?: string }) {
+  const H = title ? "h1" : "h2";
   const trainers = useLiveContent().site.trainers;
   return (
     <section id="trainers" className="border-t border-border px-6 py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-primary">Trainers</p>
-          <h2 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
-            Coaches Who Have Lived The Transformation
-          </h2>
+          <H className="page-h1 mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">
+            {title ?? "Coaches Who Have Lived The Transformation"}
+          </H>
           <p className="mt-4 text-lg text-muted-foreground">Real experience. Evidence-based coaching. Zero ego.</p>
         </div>
         <div className="mobile-stack-grid mt-8 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-3 md:gap-6">

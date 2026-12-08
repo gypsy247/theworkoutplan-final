@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { ExternalLink } from "lucide-react";
 import { MAPS_URL } from "./brand";
 
-export function ReviewsSection() {
+export function ReviewsSection({ title }: { title?: string }) {
+  const H = title ? "h1" : "h2";
   useEffect(() => {
     const src = "https://elfsightcdn.com/platform.js";
     const selector = `script[src="${src}"]`;
@@ -17,9 +18,9 @@ export function ReviewsSection() {
     <section id="reviews" className="px-6 py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight md:text-5xl">
-            What our Williamsburg clients say
-          </h2>
+          <H className="page-h1 text-4xl font-extrabold tracking-tight md:text-5xl">
+            {title ?? "What our Williamsburg clients say"}
+          </H>
           <p className="mt-4 text-lg text-muted-foreground">4.9 ★ across 70+ verified Google Reviews.</p>
         </div>
 

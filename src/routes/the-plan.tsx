@@ -8,7 +8,7 @@ export const Route = createFileRoute("/the-plan")({
   component: () => (
     <>
       <VideoShowcase />
-      <ThePlanSection />
+      <ThePlanSection title="Our 3-Pillar Personal Training Plan in Williamsburg" />
     </>
   ),
 });
