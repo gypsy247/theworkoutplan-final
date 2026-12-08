@@ -63,6 +63,11 @@ function ArticleNotFound() {
   );
 }
 
+// Older articles get a link to their matching service page without changing the author's text.
+const RELATED_SERVICE: Record<string, { label: string; to: "/kickboxing-williamsburg" }> = {
+  "3-big-reasons-to-learn-kickboxing": { label: "1-on-1 kickboxing training in Williamsburg", to: "/kickboxing-williamsburg" },
+};
+
 const mdComponents = {
   h3: ({ children }: { children?: React.ReactNode }) => (
     <h3 className="mt-10 text-2xl font-extrabold tracking-tight text-primary">{children}</h3>
@@ -85,7 +90,7 @@ const mdComponents = {
     <ol className="mt-5 list-decimal space-y-2 pl-6 text-muted-foreground">{children}</ol>
   ),
   a: ({ children, href }: { children?: React.ReactNode; href?: string | undefined }) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+    <a href={href} {...(href?.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="font-semibold text-primary hover:underline">
       {children}
     </a>
   ),
@@ -119,6 +124,13 @@ function ArticleDetail() {
           <ReactMarkdown components={mdComponents}>{article.content}</ReactMarkdown>
         </div>
 
+        {RELATED_SERVICE[article.slug] && (
+          <p className="mt-10 font-semibold">
+            Want to learn this one-on-one?{" "}
+            <Link to={RELATED_SERVICE[article.slug]!.to} className="text-primary underline-offset-4 hover:underline">{RELATED_SERVICE[article.slug]!.label} →</Link>
+          </p>
+        )}
+
         <div className="card-surface mt-14 flex items-center gap-5 p-6">
           <img
             src={izzy.url}
@@ -140,7 +152,7 @@ function ArticleDetail() {
 
         <div className="mt-8 rounded-xl border border-primary/40 bg-primary/10 p-8 text-center">
           <h2 className="text-2xl font-extrabold tracking-tight">Ready to Put This Into Practice?</h2>
-          <p className="mt-2 text-muted-foreground">Train 1:1 with a Workout Plant coach in Greenpoint, Brooklyn.</p>
+          <p className="mt-2 text-muted-foreground">Train 1:1 with a Workout Plant coach in Williamsburg, Brooklyn.</p>
           <Link
             to="/book-a-session"
             className="mt-5 inline-block rounded-lg bg-primary px-6 py-3 font-bold text-primary-foreground hover:opacity-90"

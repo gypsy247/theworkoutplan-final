@@ -8,6 +8,7 @@ import { TrainersSection } from "@/components/site/TrainersSection";
 import { PricingSection } from "@/components/site/PricingSection";
 import { ResourcesSection } from "@/components/site/ResourcesSection";
 import { FaqSection } from "@/components/site/FaqSection";
+import { ServiceLinksSection } from "@/components/site/ServiceLinksSection";
 import { gymSchema, jsonLd, pageHead } from "@/lib/site-seo";
 import { getLiveContent } from "@/lib/live-content";
 
@@ -29,6 +30,7 @@ function Index() {
       <FacilityBanner />
       <TrainersSection />
       <PricingSection />
+      <ServiceLinksSection />
       <ResourcesSection />
       <FaqSection />
     </>

@@ -249,8 +249,8 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
 export const servicePage = (key: ServicePageKey, site: SiteContent) => pages[key](site);
 
 export const SERVICE_NAV = [
-  { label: "1-on-1 Kickboxing", to: "/kickboxing-williamsburg" },
-  { label: "Private Gym", to: "/private-gym-williamsburg" },
-  { label: "Personal Training near Greenpoint", to: "/personal-training-greenpoint" },
-  { label: "Personal Training in Brooklyn", to: "/personal-training-brooklyn" },
+  { label: "1-on-1 Kickboxing", to: "/kickboxing-williamsburg", summary: "Pads, heavy bag and technique with Head Coach Izzy." },
+  { label: "Private Gym", to: "/private-gym-williamsburg", summary: "The training floor is reserved for one client at a time." },
+  { label: "Personal Training near Greenpoint", to: "/personal-training-greenpoint", summary: "About a 10-minute walk from McCarren Park." },
+  { label: "Personal Training in Brooklyn", to: "/personal-training-brooklyn", summary: "Three trainers, their prices and what is included." },
 ] as const;
