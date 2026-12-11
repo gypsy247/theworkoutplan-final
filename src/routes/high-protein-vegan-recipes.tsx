@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { RECIPE_CATEGORIES } from "@/components/site/content";
 
 export const Route = createFileRoute("/high-protein-vegan-recipes")({
-  head: () => pageHead("/high-protein-vegan-recipes", "THE PLANTS: Recipe Guide | The Workout Plant", "High-protein and low calorie, fitness-focused, plant-based recipes and nutrition guides by The Workout Plant in Williamsburg, Brooklyn.", "article"),
+  head: () => pageHead("/high-protein-vegan-recipes", "THE PLANTS: Recipe Guide | The Workout Plant", "High-protein, low-calorie plant-based recipes and nutrition guides from The Workout Plant, a private personal training studio in Williamsburg, Brooklyn.", "article"),
   component: RecipesPage,
 });
 

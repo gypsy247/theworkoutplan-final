@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact The Workout Plant | Williamsburg Personal Training" },
-      { name: "description", content: "Call, text or email The Workout Plant at 139 Frost St, Brooklyn. Request a free consultation and book your intro session." },
+      { name: "description", content: "Call, text or email The Workout Plant at 139 Frost St in Williamsburg, Brooklyn, a 6-minute walk from Graham Av (L). Request a free consultation." },
       { property: "og:title", content: "Contact The Workout Plant" },
       { property: "og:description", content: "Request a free consultation and book your intro session in Williamsburg, Brooklyn." },
       { property: "og:type", content: "website" },

@@ -5,11 +5,11 @@ import { useLiveContent } from "@/lib/live-content";
 export const Route = createFileRoute("/fitness-articles")({
   head: () => ({
     meta: [
-      { title: "Evidence-Based Fitness Articles by Izzy Jacobus | The Workout Plant" },
+      { title: "Fitness & Nutrition Articles | The Workout Plant" },
       {
         name: "description",
         content:
-          "Full-length articles on recovery, nutrition, smoothies, kickboxing and why diets don't work, by Head Coach Izzy Jacobus.",
+          "Articles from The Workout Plant in Williamsburg, Brooklyn: what personal training costs, kickboxing for beginners, recovery, nutrition and lasting habits.",
       },
       { property: "og:title", content: "Fitness Articles by Izzy Jacobus" },
       { property: "og:description", content: "Evidence-based articles on recovery, nutrition and sustainable habits." },

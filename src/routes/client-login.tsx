@@ -4,7 +4,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Smartphone } from "lucide-react";
 
 export const Route = createFileRoute("/client-login")({
-  head: () => pageHead("/client-login", "Client Login | The Workout Plant", "Client login portal for The Workout Plant app, workout tracking, and personalized nutrition guides."),
+  head: () => {
+    const head = pageHead("/client-login", "Client Login | The Workout Plant", "Client login portal for The Workout Plant app, workout tracking, and personalized nutrition guides.");
+    return { ...head, meta: [...head.meta, { name: "robots", content: "noindex, follow" }] };
+  },
   component: () => (
     <section className="px-6 py-24">
       <div className="card-surface mx-auto max-w-xl p-10 text-center">

@@ -91,6 +91,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
         { question: "What should I wear?", answer: "Comfortable workout clothes. We train without shoes in the studio and towels are provided. Bring a water bottle." },
       ],
       links: [
+        { label: "Kickboxing for beginners: your first session", to: "/post/kickboxing-for-beginners-first-session" },
         { label: "3 big reasons to learn kickboxing", to: "/post/3-big-reasons-to-learn-kickboxing" },
         { label: "Meet Coach Izzy", to: "/trainers" },
         { label: "Our private gym", to: "/private-gym-williamsburg" },
@@ -139,6 +140,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
       { question: "How do I get started?", answer: "Book a session online, or request a free consultation and Coach Izzy will reply personally." },
     ],
     links: [
+      { label: "Personal trainer vs. gym membership", to: "/post/personal-trainer-vs-gym-membership" },
       { label: "Studio photos", to: "/photos" },
       { label: "Meet the trainers", to: "/trainers" },
       { label: "1-on-1 kickboxing", to: "/kickboxing-williamsburg" },
@@ -183,6 +185,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
         { question: "Can I talk to someone before I book?", answer: "Yes. Request a free consultation and Coach Izzy will reply personally to answer your questions." },
       ],
       links: [
+        { label: "What a personal trainer costs in Brooklyn", to: "/post/personal-trainer-cost-brooklyn" },
         { label: "How the plan works", to: "/the-plan" },
         { label: "Meet the trainers", to: "/trainers" },
         { label: "Our private gym", to: "/private-gym-williamsburg" },
@@ -237,6 +240,8 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
         { question: "Is nutrition coaching included?", answer: "Yes. Nutrition and health coaching is part of training here. We specialize in plant-based nutrition and support every dietary approach." },
       ],
       links: [
+        { label: "What a personal trainer costs in Brooklyn", to: "/post/personal-trainer-cost-brooklyn" },
+        { label: "Personal trainer vs. gym membership", to: "/post/personal-trainer-vs-gym-membership" },
         { label: "How the plan works", to: "/the-plan" },
         { label: "1-on-1 kickboxing", to: "/kickboxing-williamsburg" },
         { label: "Near Greenpoint", to: "/personal-training-greenpoint" },

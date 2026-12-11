@@ -3,7 +3,8 @@ import { StudioGallery } from "@/components/site/StudioGallery";
 import { pageHead } from "@/lib/site-seo";
 
 export const Route = createFileRoute("/photos")({
-  head: () => pageHead("/photos", "THE PLANT: Studio Photos | The Workout Plant — Williamsburg Private Gym", "Explore inside The Workout Plant at 139 Frost St in Williamsburg, Brooklyn. See our private 1-on-1 strength training, kickboxing studio, and coaching app."),
+  // Same photos as /gallery, so search engines are pointed at that address.
+  head: () => pageHead("/gallery", "Studio Photos | The Workout Plant, Williamsburg Private Gym", "Explore inside The Workout Plant at 139 Frost St in Williamsburg, Brooklyn. See our private 1-on-1 strength training, kickboxing studio, and coaching app."),
   component: () => (
     <section className="px-6 py-16">
       <div className="mx-auto max-w-7xl">

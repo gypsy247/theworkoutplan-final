@@ -81,6 +81,33 @@ export function gymSchema(site: SchemaSite) {
   };
 }
 
+/** Each trainer as a Person who works at the studio, for the trainers page. */
+export function trainersSchema(site: SchemaSite) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": gymSchema(site).employee.map((person) => ({ ...person, worksFor: { "@id": GYM_SCHEMA["@id"] } })),
+  };
+}
+
+/** The session prices as a list of offers, for the pricing page. */
+export function offersSchema(site: SchemaSite) {
+  return { "@context": "https://schema.org", ...gymSchema(site).hasOfferCatalog, url: `${SITE_ORIGIN}/pricing` };
+}
+
+/** Breadcrumb trail; Home is added in front. */
+export function breadcrumbSchema(trail: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...trail].map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: `${SITE_ORIGIN}${path}`,
+    })),
+  };
+}
+
 export function faqSchema(faqs: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",

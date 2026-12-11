@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from "@/lib/site-seo";
+import { SITE_ORIGIN, breadcrumbSchema, jsonLd } from "@/lib/site-seo";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import { getArticle } from "@/data/articles";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/post/$slug")({
   },
   head: ({ loaderData, params }) => ({
     meta: [
-      { title: `${loaderData?.article.title ?? "Article"} | The Workout Plant` },
+      { title: searchTitle(loaderData?.article.title ?? "Article") },
       { name: "description", content: loaderData?.article.excerpt ?? "" },
       { property: "og:title", content: loaderData?.article.title ?? "Article" },
       { property: "og:description", content: loaderData?.article.excerpt ?? "" },
@@ -41,6 +41,10 @@ export const Route = createFileRoute("/post/$slug")({
               publisher: { "@type": "Organization", name: "The Workout Plant" },
             }),
           },
+          jsonLd(breadcrumbSchema([
+            { name: "Articles", path: "/fitness-articles" },
+            { name: loaderData.article.title, path: `/post/${params.slug}` },
+          ])),
         ]
       : [],
   }),
@@ -63,14 +67,24 @@ function ArticleNotFound() {
   );
 }
 
+// Google cuts titles at about 60 characters, so the studio name is dropped when it would not fit.
+const searchTitle = (title: string) => (title.length + 20 <= 60 ? `${title} | The Workout Plant` : title);
+
 // Older articles get a link to their matching service page without changing the author's text.
-const RELATED_SERVICE: Record<string, { label: string; to: "/kickboxing-williamsburg" }> = {
-  "3-big-reasons-to-learn-kickboxing": { label: "1-on-1 kickboxing training in Williamsburg", to: "/kickboxing-williamsburg" },
+type RelatedService = { lead: string; label: string; to: "/kickboxing-williamsburg" | "/personal-training-brooklyn" };
+const COACHING: RelatedService = { lead: "Want a coach to help you put this into practice?", label: "Private personal training in Williamsburg, Brooklyn", to: "/personal-training-brooklyn" };
+const RELATED_SERVICE: Record<string, RelatedService> = {
+  "3-big-reasons-to-learn-kickboxing": { lead: "Want to learn this one-on-one?", label: "1-on-1 kickboxing training in Williamsburg", to: "/kickboxing-williamsburg" },
+  "the-recovery-gap-if-you-feel-better-you-move-better": COACHING,
+  "balancing-the-equation-are-you-missing-the-keys": COACHING,
+  "a-smoothie-is-the-only-multivitamin-supplement-i-ever-recommend": COACHING,
+  "why-diets-dont-work": COACHING,
+  "how-to-get-yourself-to-drink-more-water": COACHING,
 };
 
 const mdComponents = {
   h3: ({ children }: { children?: React.ReactNode }) => (
-    <h3 className="mt-10 text-2xl font-extrabold tracking-tight text-primary">{children}</h3>
+    <h2 className="article-h2 mt-10 font-extrabold tracking-tight text-primary">{children}</h2>
   ),
   p: ({ children }: { children?: React.ReactNode }) => (
     <p className="mt-5 leading-relaxed text-muted-foreground">{children}</p>
@@ -126,7 +140,7 @@ function ArticleDetail() {
 
         {RELATED_SERVICE[article.slug] && (
           <p className="mt-10 font-semibold">
-            Want to learn this one-on-one?{" "}
+            {RELATED_SERVICE[article.slug]!.lead}{" "}
             <Link to={RELATED_SERVICE[article.slug]!.to} className="text-primary underline-offset-4 hover:underline">{RELATED_SERVICE[article.slug]!.label} →</Link>
           </p>
         )}

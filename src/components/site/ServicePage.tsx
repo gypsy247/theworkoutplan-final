@@ -3,7 +3,7 @@ import { ArrowRight, Check, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEditorial } from "@/lib/editorial";
 import { getLiveContent, useLiveContent } from "@/lib/live-content";
-import { SITE_ORIGIN, faqSchema, jsonLd, pageHead } from "@/lib/site-seo";
+import { SITE_ORIGIN, breadcrumbSchema, faqSchema, jsonLd, pageHead } from "@/lib/site-seo";
 import { servicePage, type ServiceBlock, type ServicePageKey } from "@/data/servicePages";
 import { MAPS_URL } from "./brand";
 import { FaqSection } from "./FaqSection";
@@ -27,6 +27,7 @@ export function serviceHead(key: ServicePageKey) {
         areaServed: { "@type": "Place", name: "Brooklyn, NY" },
       }),
       jsonLd(faqSchema(page.faqs)),
+      jsonLd(breadcrumbSchema([{ name: page.h1, path: page.path }])),
     ],
   };
 }

@@ -63,7 +63,7 @@ export function Footer() {
   const SITE = site.studioInfo;
   const EMAIL = SITE.email;
   const SOCIAL_LIST = getSocialList(site);
-  const head = "mb-4 font-display text-sm font-extrabold uppercase tracking-widest";
+  const head = "mb-4 font-display text-sm font-semibold uppercase tracking-widest";
   const link = "text-muted-foreground transition hover:text-primary";
   return (
     <footer className="site-footer border-t border-border bg-card px-6 pt-16">
@@ -84,7 +84,7 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <h4 className={head}>Quick Links</h4>
+          <p className={head}>Quick Links</p>
           <ul className="space-y-2 text-sm">
             <li><Link to="/" className={link}>Home</Link></li>
             {quick.map((q) => <li key={q.to}><Link to={q.to} className={link}>{q.label}</Link></li>)}
@@ -97,14 +97,14 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className={head}>Programs</h4>
+          <p className={head}>Programs</p>
           <ul className="space-y-2 text-sm">
             {programs.map((p) => <li key={p}><Link to="/pricing" className={link}>{p}</Link></li>)}
             {SERVICE_NAV.map((s) => <li key={s.to}><Link to={s.to} className={link}>{s.label}</Link></li>)}
           </ul>
         </div>
         <div>
-          <h4 className={head}>Legal & Studio</h4>
+          <p className={head}>Legal & Studio</p>
           <ul className="space-y-2 text-sm">
             <li><Link to="/privacy-policy" className={link}>Privacy Policy</Link></li>
             <li><Link to="/terms-of-service" className={link}>Terms & Conditions</Link></li>

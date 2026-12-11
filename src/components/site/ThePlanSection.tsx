@@ -36,7 +36,7 @@ export function ThePlanSection({ title }: { title?: string }) {
                 <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/15 text-primary">
                   <p.icon className="h-6 w-6" />
                 </span>
-                <span className="font-display text-3xl font-extrabold text-border">{p.n}</span>
+                <span className="font-display text-3xl font-extrabold text-muted-foreground/70">{p.n}</span>
               </div>
               <h3 className="mt-6 text-xl font-extrabold tracking-tight">{p.title}</h3>
               <p className="mt-3 text-muted-foreground">{p.text}</p>

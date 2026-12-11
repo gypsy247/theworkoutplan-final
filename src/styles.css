@@ -156,6 +156,7 @@
 .public-site :is(h2, .page-h1) { font-size: 3rem; line-height: 1.12; }
 .public-site h3 { font-size: 1.4rem; line-height: 1.25; }
 .public-site h2.service-h2 { font-size: 1.75rem; line-height: 1.2; }
+.public-site h2.article-h2 { font-size: 1.4rem; line-height: 1.25; }
 .mobile-conversion-bar { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 @media (max-width: 767px) {
   .public-site .mobile-stack-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -164,6 +165,7 @@
   .public-site :is(h2, .page-h1) { font-size: 1.65rem; }
   .public-site h3 { font-size: 1.15rem; }
   .public-site h2.service-h2 { font-size: 1.4rem; }
+  .public-site h2.article-h2 { font-size: 1.15rem; }
   .public-site p:not(.text-xs):not(.text-sm) { font-size: 1rem; }
   .public-site section:not(.site-hero) { padding: 3rem 1.25rem; }
   .public-site .card-surface { min-width: 0; }

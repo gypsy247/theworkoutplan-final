@@ -5,7 +5,7 @@ import { AcuityScheduler } from "@/components/site/AcuityScheduler";
 export const Route = createFileRoute("/book-a-session")({
   head: () => ({ meta: [
     { title: "Book a 1:1 Session | The Workout Plant" },
-    { name: "description", content: "Book private personal training or virtual coaching with The Workout Plant. Live Acuity scheduling and studio policies." },
+    { name: "description", content: "Book a private 60-minute personal training session in Williamsburg, Brooklyn with Izzy, Analine or Dev, or a virtual session with Izzy. No contracts." },
     { property: "og:title", content: "Book a 1:1 Session | The Workout Plant" },
     { property: "og:description", content: "Choose a private training appointment with Izzy, Analine or Dev, or book virtual coaching." },
     { property: "og:type", content: "website" },
