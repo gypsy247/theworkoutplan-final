@@ -25,6 +25,7 @@ import { Route as KickboxingWilliamsburgRouteImport } from './routes/kickboxing-
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as OnbeatPilatesRouteImport } from './routes/onbeat-pilates'
 import { Route as PersonalTrainingBrooklynRouteImport } from './routes/personal-training-brooklyn'
+import { Route as PersonalTrainingEastWilliamsburgRouteImport } from './routes/personal-training-east-williamsburg'
 import { Route as PersonalTrainingGreenpointRouteImport } from './routes/personal-training-greenpoint'
 import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -118,6 +119,12 @@ const PersonalTrainingBrooklynRoute =
     path: '/personal-training-brooklyn',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PersonalTrainingEastWilliamsburgRoute =
+  PersonalTrainingEastWilliamsburgRouteImport.update({
+    id: '/personal-training-east-williamsburg',
+    path: '/personal-training-east-williamsburg',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PersonalTrainingGreenpointRoute =
   PersonalTrainingGreenpointRouteImport.update({
     id: '/personal-training-greenpoint',
@@ -192,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/membership': typeof MembershipRoute
   '/onbeat-pilates': typeof OnbeatPilatesRoute
   '/personal-training-brooklyn': typeof PersonalTrainingBrooklynRoute
+  '/personal-training-east-williamsburg': typeof PersonalTrainingEastWilliamsburgRoute
   '/personal-training-greenpoint': typeof PersonalTrainingGreenpointRoute
   '/photos': typeof PhotosRoute
   '/pricing': typeof PricingRoute
@@ -221,6 +229,7 @@ export interface FileRoutesByTo {
   '/membership': typeof MembershipRoute
   '/onbeat-pilates': typeof OnbeatPilatesRoute
   '/personal-training-brooklyn': typeof PersonalTrainingBrooklynRoute
+  '/personal-training-east-williamsburg': typeof PersonalTrainingEastWilliamsburgRoute
   '/personal-training-greenpoint': typeof PersonalTrainingGreenpointRoute
   '/photos': typeof PhotosRoute
   '/pricing': typeof PricingRoute
@@ -251,6 +260,7 @@ export interface FileRoutesById {
   '/membership': typeof MembershipRoute
   '/onbeat-pilates': typeof OnbeatPilatesRoute
   '/personal-training-brooklyn': typeof PersonalTrainingBrooklynRoute
+  '/personal-training-east-williamsburg': typeof PersonalTrainingEastWilliamsburgRoute
   '/personal-training-greenpoint': typeof PersonalTrainingGreenpointRoute
   '/photos': typeof PhotosRoute
   '/pricing': typeof PricingRoute
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/membership'
     | '/onbeat-pilates'
     | '/personal-training-brooklyn'
+    | '/personal-training-east-williamsburg'
     | '/personal-training-greenpoint'
     | '/photos'
     | '/pricing'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/membership'
     | '/onbeat-pilates'
     | '/personal-training-brooklyn'
+    | '/personal-training-east-williamsburg'
     | '/personal-training-greenpoint'
     | '/photos'
     | '/pricing'
@@ -340,6 +352,7 @@ export interface FileRouteTypes {
     | '/membership'
     | '/onbeat-pilates'
     | '/personal-training-brooklyn'
+    | '/personal-training-east-williamsburg'
     | '/personal-training-greenpoint'
     | '/photos'
     | '/pricing'
@@ -370,6 +383,7 @@ export interface RootRouteChildren {
   MembershipRoute: typeof MembershipRoute
   OnbeatPilatesRoute: typeof OnbeatPilatesRoute
   PersonalTrainingBrooklynRoute: typeof PersonalTrainingBrooklynRoute
+  PersonalTrainingEastWilliamsburgRoute: typeof PersonalTrainingEastWilliamsburgRoute
   PersonalTrainingGreenpointRoute: typeof PersonalTrainingGreenpointRoute
   PhotosRoute: typeof PhotosRoute
   PricingRoute: typeof PricingRoute
@@ -497,6 +511,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PersonalTrainingBrooklynRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/personal-training-east-williamsburg': {
+      id: '/personal-training-east-williamsburg'
+      path: '/personal-training-east-williamsburg'
+      fullPath: '/personal-training-east-williamsburg'
+      preLoaderRoute: typeof PersonalTrainingEastWilliamsburgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/personal-training-greenpoint': {
       id: '/personal-training-greenpoint'
       path: '/personal-training-greenpoint'
@@ -594,6 +615,7 @@ const rootRouteChildren: RootRouteChildren = {
   MembershipRoute: MembershipRoute,
   OnbeatPilatesRoute: OnbeatPilatesRoute,
   PersonalTrainingBrooklynRoute: PersonalTrainingBrooklynRoute,
+  PersonalTrainingEastWilliamsburgRoute: PersonalTrainingEastWilliamsburgRoute,
   PersonalTrainingGreenpointRoute: PersonalTrainingGreenpointRoute,
   PhotosRoute: PhotosRoute,
   PricingRoute: PricingRoute,

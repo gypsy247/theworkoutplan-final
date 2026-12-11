@@ -25,7 +25,7 @@ export type ServicePageData = {
   links: { label: string; to: string }[];
 };
 
-export type ServicePageKey = "kickboxing" | "privateGym" | "greenpoint" | "brooklyn";
+export type ServicePageKey = "kickboxing" | "privateGym" | "greenpoint" | "eastWilliamsburg" | "brooklyn";
 
 // Prices come from the Studio's pricing tiers so these pages never go stale.
 const inPerson = (site: SiteContent) => site.pricingTiers.filter((tier) => tier.id !== "virtual" && tier.price > 0);
@@ -141,6 +141,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
     ],
     links: [
       { label: "Personal trainer vs. gym membership", to: "/post/personal-trainer-vs-gym-membership" },
+      { label: "Gyms in Williamsburg: which type fits you", to: "/post/gyms-in-williamsburg-brooklyn" },
       { label: "Studio photos", to: "/photos" },
       { label: "Meet the trainers", to: "/trainers" },
       { label: "1-on-1 kickboxing", to: "/kickboxing-williamsburg" },
@@ -189,6 +190,68 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
         { label: "How the plan works", to: "/the-plan" },
         { label: "Meet the trainers", to: "/trainers" },
         { label: "Our private gym", to: "/private-gym-williamsburg" },
+        { label: "Near East Williamsburg", to: "/personal-training-east-williamsburg" },
+        { label: "Client reviews", to: "/reviews" },
+      ],
+    };
+  },
+
+  eastWilliamsburg: (site) => {
+    const dev = tierById(site, "dev");
+    return {
+      path: "/personal-training-east-williamsburg",
+      title: "Personal Trainer near East Williamsburg | The Workout Plant",
+      description: "Private 1-on-1 personal training near East Williamsburg at 139 Frost St, a 6-minute walk from Graham Av (L). Three trainers, 60-minute sessions, no contracts.",
+      serviceType: "Personal training",
+      h1: "Personal Training near East Williamsburg, Brooklyn",
+      intro: "The Workout Plant is a private 1-on-1 training studio at 139 Frost St, about a 6-minute walk from the Graham Av L stop. If you live or work in East Williamsburg, your trainer and an empty floor are a short walk away.",
+      image: { src: "/images/service-east-williamsburg.webp", alt: "A trainer guiding a client through a floor exercise at The Workout Plant", width: 960, height: 720 },
+      blocks: [
+        {
+          heading: "Getting here from East Williamsburg",
+          list: [
+            "From Graham Av (L): about 6 minutes on foot",
+            "From Grand St (L): about 13 minutes on foot, or one stop on the L to Graham Av",
+            "From Montrose Av (L): about 19 minutes on foot, or two stops on the L to Graham Av",
+            "From Cooper Park: about 13 minutes on foot",
+          ],
+          directions: true,
+        },
+        {
+          heading: "Your first session",
+          paragraphs: [
+            "Once you book, your trainer sends an onboarding questionnaire and asks about your goals and any injuries or limitations. The first session is a full 60 minutes and starts from what you've told us.",
+            "Many clients start with no gym experience, and many arrive with a knee, back or shoulder that has been bothering them. Your trainer plans around it. We're trainers, not doctors, so for a new or serious injury, see your doctor or physical therapist first.",
+          ],
+        },
+        {
+          heading: "Why people choose a private studio",
+          points: [
+            { title: "The floor is yours", text: "It's reserved for one client at a time, so nobody is watching and you never wait for equipment." },
+            { title: "A plan made for you", text: "Each session is planned around your goals, and nutrition coaching is included." },
+            { title: "Help between sessions", text: "Message your coach and track your results in The Workout Plant App." },
+          ],
+        },
+        {
+          heading: "Trainers and prices",
+          paragraphs: [`Three trainers, each working one-on-one. Sessions are 60 minutes, with no contracts.${dev ? ` Sessions start at $${dev.price} with Jr. Trainer Dev.` : ""}`],
+          tiers: inPerson(site),
+        },
+        { heading: "What to bring", list: BRING },
+      ],
+      faqs: [
+        { question: "Is The Workout Plant in East Williamsburg?", answer: "Our address is 139 Frost St, Williamsburg, Brooklyn, NY 11211. That's about a 6-minute walk from the Graham Av L stop and about 13 minutes from Grand St." },
+        { question: "Which subway stop is closest?", answer: "Graham Av on the L, about 6 minutes away on foot. Lorimer St (L) is about 10 minutes and Metropolitan Av (G) is 10 to 13." },
+        { question: "How much is a session?", answer: priceRange(site) ? `In-person sessions cost ${priceRange(site)} for 60 minutes, depending on the trainer. There are no contracts.` : PRICING_LINK },
+        { question: "Do I need experience?", answer: "No. Many clients start with no gym experience. Your trainer teaches each movement from the beginning and builds at your pace." },
+        { question: "Can I talk to someone before I book?", answer: "Yes. Request a free consultation and Coach Izzy will reply personally to answer your questions." },
+      ],
+      links: [
+        { label: "Gyms in Williamsburg: which type fits you", to: "/post/gyms-in-williamsburg-brooklyn" },
+        { label: "What a personal trainer costs in Brooklyn", to: "/post/personal-trainer-cost-brooklyn" },
+        { label: "Meet the trainers", to: "/trainers" },
+        { label: "Our private gym", to: "/private-gym-williamsburg" },
+        { label: "Near Greenpoint", to: "/personal-training-greenpoint" },
         { label: "Client reviews", to: "/reviews" },
       ],
     };
@@ -245,6 +308,7 @@ const pages: Record<ServicePageKey, (site: SiteContent) => ServicePageData> = {
         { label: "How the plan works", to: "/the-plan" },
         { label: "1-on-1 kickboxing", to: "/kickboxing-williamsburg" },
         { label: "Near Greenpoint", to: "/personal-training-greenpoint" },
+        { label: "Near East Williamsburg", to: "/personal-training-east-williamsburg" },
         { label: "Client reviews", to: "/reviews" },
       ],
     };

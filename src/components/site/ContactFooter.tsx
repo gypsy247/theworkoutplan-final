@@ -101,6 +101,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             {programs.map((p) => <li key={p}><Link to="/pricing" className={link}>{p}</Link></li>)}
             {SERVICE_NAV.map((s) => <li key={s.to}><Link to={s.to} className={link}>{s.label}</Link></li>)}
+            <li><Link to="/personal-training-east-williamsburg" className={link}>Personal Training near East Williamsburg</Link></li>
           </ul>
         </div>
         <div>
