@@ -13,10 +13,15 @@ import { gymSchema, jsonLd, pageHead } from "@/lib/site-seo";
 import { getLiveContent } from "@/lib/live-content";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead("/", "Personal Trainer in Williamsburg, Brooklyn | The Workout Plant", "Located in Williamsburg, Brooklyn, The Workout Plant offers 1-on-1 strength training, kickboxing and plant-based nutrition coaching with Trainer Izzy Jacobus at 139 Frost St."),
-    scripts: [jsonLd(gymSchema(getLiveContent().site))],
-  }),
+  head: () => {
+    const head = pageHead("/", "Personal Trainer in Williamsburg, Brooklyn | The Workout Plant", "Located in Williamsburg, Brooklyn, The Workout Plant offers 1-on-1 strength training, kickboxing and plant-based nutrition coaching with Trainer Izzy Jacobus at 139 Frost St.");
+    return {
+      ...head,
+      // ChatGPT business profile ownership check; homepage only.
+      meta: [...head.meta, { name: "business-profile-verification", content: "WQVGJCmw3l_zyJ5ackMMR-raVCfrB4S9hUOMRU_YZag" }],
+      scripts: [jsonLd(gymSchema(getLiveContent().site))],
+    };
+  },
   component: Index,
 });
 
