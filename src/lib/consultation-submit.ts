@@ -14,6 +14,6 @@ export async function submitConsultation(lead: LeadInput, fetcher: typeof fetch 
   ]);
   const delivered = results.filter((r) => r.status === "fulfilled").length;
   if (delivered === 0) throw new Error("We couldn't send your request. Please call or text 917-992-2395.");
-  if (!lead["bot-field"]) void trackMetaEvent("Lead", { content_name: "Request a Consultation", content_category: "Personal Training Consultation" }).catch(() => {});
+  if (!lead["bot-field"]) void trackMetaEvent("Lead", { content_name: "Request a Consultation", content_category: "Personal Training Consultation" }, { user: { email: lead.email, phone: lead.phone, fullName: lead.fullName } }).catch(() => {});
   return delivered;
 }
