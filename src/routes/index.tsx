@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
     return {
       ...head,
       // ChatGPT business profile ownership check; homepage only.
-      meta: [...head.meta, { name: "business-profile-verification", content: "nLkkB4Kl4444W3vuJIRLTsVa3OL6SNH8FqcUQljoMw4" }],
+      meta: [...head.meta, { name: "business-profile-verification", content: "QJwWTxhab0ajgjFZRmXJMPu0mw5fjic9eeggvfnBYbE" }],
       scripts: [jsonLd(gymSchema(getLiveContent().site))],
     };
   },
